@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Holi My Love 🌈</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --pink:#ff4d9e;--yellow:#ffe135;--blue:#4dc8ff;--green:#4dff91;--orange:#ff7b4d;--purple:#c44dff; }
+  * { margin:0;padding:0;box-sizing:border-box; }
+  body {
+    font-family:'Quicksand',sans-serif; background:#1a0033; color:#fff; overflow-x:hidden;
+    cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='12' cy='12' r='8' fill='%23ff4d9e' opacity='0.8'/%3E%3C/svg%3E") 12 12,auto;
+  }
+  #bg-canvas { position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0; }
+
+  /* SPLASH */
+  #splash {
+    position:fixed;inset:0;background:#1a0033;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;z-index:999;transition:opacity 0.8s ease,visibility 0.8s;
+  }
+  #splash h1 {
+    font-family:'Dancing Script',cursive;font-size:clamp(2.5rem,10vw,6rem);
+    background:linear-gradient(90deg,#ff4d9e,#ffe135,#4dc8ff,#4dff91,#ff4d9e);
+    background-size:300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    animation:gradShift 3s linear infinite;text-align:center;
+  }
+  #splash p { color:#ffccee;margin:1rem 0 2rem;font-size:1.1rem;text-align:center;padding:0 1rem; }
+  #splash button {
+    padding:1rem 2.5rem;border:none;border-radius:50px;
+    background:linear-gradient(135deg,#ff4d9e,#ff7b4d);color:#fff;
+    font-family:'Quicksand',sans-serif;font-size:1.2rem;font-weight:700;cursor:pointer;
+    box-shadow:0 0 30px #ff4d9e88;animation:pulse 1.5s ease-in-out infinite;
+  }
+  #splash.hide { opacity:0;visibility:hidden; }
+  @keyframes gradShift { 0%{background-position:0%} 100%{background-position:300%} }
+  @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.06)} }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(10px)} }
+
+  main { position:relative;z-index:1; }
+
+  /* HERO */
+  #hero {
+    min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:2rem;position:relative;
+  }
+  #hero h1 {
+    font-family:'Dancing Script',cursive;font-size:clamp(3rem,12vw,7rem);line-height:1.1;
+    background:linear-gradient(90deg,#ff4d9e,#ffe135,#4dff91,#4dc8ff);
+    background-size:300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    animation:gradShift 4s linear infinite;
+  }
+  #hero .tagline { font-size:clamp(1rem,4vw,1.5rem);color:#ffccee;margin:1rem 0 2.5rem;font-weight:600;letter-spacing:.05em; }
+  .scroll-hint { position:absolute;bottom:2rem;font-size:2rem;animation:bounce 1.5s ease infinite; }
+
+  section { max-width:900px;margin:0 auto;padding:4rem 1.5rem; }
+  .sec-title { font-family:'Dancing Script',cursive;font-size:clamp(2rem,8vw,3.5rem);text-align:center;margin-bottom:2rem; }
+
+  /* LOVE HEADER IMAGE AREA */
+  .love-header-img { display:block;width:100%;max-width:700px;margin:0 auto 2rem;border-radius:20px;object-fit:cover;max-height:200px;border:2px solid rgba(255,77,158,.4);box-shadow:0 8px 30px rgba(255,77,158,.3); }
+  .img-placeholder {
+    display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.5rem;
+    width:100%;max-width:700px;margin:0 auto 2rem;border-radius:20px;min-height:100px;
+    background:rgba(255,77,158,.06);border:2px dashed rgba(255,77,158,.35);
+    color:#ff4d9e88;font-size:.82rem;font-weight:600;text-align:center;padding:1rem;
+  }
+  .img-placeholder span { font-size:1.8rem; }
+
+  /* LOVE CARDS */
+  #love .cards { display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem; }
+  .love-card {
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);
+    border-radius:20px;padding:1.8rem;position:relative;overflow:hidden;
+    transition:transform .3s,box-shadow .3s;backdrop-filter:blur(10px);
+  }
+  .love-card:hover { transform:translateY(-5px);box-shadow:0 15px 40px rgba(255,77,158,.3); }
+  .love-card::before { content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent,#ff4d9e); }
+  .love-card .card-photo { width:100%;height:140px;object-fit:cover;border-radius:12px;margin-bottom:.9rem;display:block; }
+  .love-card .card-photo-placeholder {
+    width:100%;height:90px;border-radius:12px;margin-bottom:.9rem;
+    background:rgba(255,255,255,.05);border:2px dashed rgba(255,255,255,.15);
+    display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;
+    color:rgba(255,255,255,.3);font-size:.72rem;
+  }
+  .love-card .card-photo-placeholder span { font-size:1.4rem; }
+  .love-card p { color:#ffd6ee;line-height:1.7;font-size:.95rem; }
+
+  /* MUSIC */
+  #music .playlist { display:flex;flex-direction:column;gap:1.2rem; }
+  .song-item {
+    display:flex;align-items:flex-start;gap:1rem;
+    background:rgba(255,255,255,.07);border-radius:18px;padding:1rem 1.2rem;
+    border:1px solid transparent;transition:all .3s;
+  }
+  .song-item.playing { background:rgba(255,77,158,.2);border-color:#ff4d9e; }
+  .song-photo { width:56px;height:56px;border-radius:12px;object-fit:cover;flex-shrink:0; }
+  .song-photo-placeholder {
+    width:56px;height:56px;border-radius:12px;flex-shrink:0;
+    background:rgba(255,255,255,.07);border:2px dashed rgba(255,255,255,.18);
+    display:flex;align-items:center;justify-content:center;flex-direction:column;
+    font-size:.58rem;color:rgba(255,255,255,.3);text-align:center;padding:4px;line-height:1.4;
+  }
+  .song-photo-placeholder span { font-size:1.3rem; }
+  .song-info { flex:1;min-width:0; }
+  .song-info .title { font-weight:700;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis; }
+  .song-info .artist { color:#ffaacc;font-size:.82rem;margin-top:2px; }
+  .song-info audio { width:100%;margin-top:.6rem;border-radius:8px;height:32px;accent-color:#ff4d9e; }
+  .song-audio-note { color:rgba(255,170,204,.5);font-size:.73rem;margin-top:5px; }
+
+  /* PONG */
+  #game { text-align:center; }
+  #pong-wrapper { background:rgba(255,255,255,.05);border-radius:24px;padding:1.5rem;border:1px solid rgba(255,255,255,.1); }
+  #pong-canvas { border-radius:16px;display:block;margin:0 auto;max-width:100%;touch-action:none;border:2px solid rgba(255,77,158,.3); }
+  #pong-info { display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;margin-bottom:.8rem; }
+  #pong-score { font-size:1.3rem;font-weight:700;color:#ffe135; }
+  #pong-lives { font-size:1.3rem;letter-spacing:3px; }
+  #pong-msg { color:#ff4d9e;font-size:1rem;margin:.5rem 0;min-height:1.4em; }
+  .pong-move-btns { display:flex;gap:.6rem;justify-content:center;margin-top:.8rem; }
+  .move-btn {
+    width:60px;height:60px;border-radius:14px;border:none;
+    background:rgba(255,77,158,.25);color:#fff;font-size:1.6rem;cursor:pointer;
+    transition:background .2s;-webkit-tap-highlight-color:transparent;
+  }
+  .move-btn:active { background:rgba(255,77,158,.6); }
+
+  .btn {
+    padding:.8rem 2rem;border-radius:50px;border:none;
+    background:linear-gradient(135deg,#ff4d9e,#c44dff);color:#fff;
+    font-family:'Quicksand',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;margin-top:1rem;
+    transition:transform .2s,box-shadow .2s;box-shadow:0 4px 20px rgba(255,77,158,.4);
+  }
+  .btn:hover { transform:translateY(-2px);box-shadow:0 8px 30px rgba(255,77,158,.5); }
+
+  /* THROW */
+  #throw-game { background:rgba(255,255,255,.05);border-radius:24px;padding:1.5rem;border:1px solid rgba(255,255,255,.1);text-align:center; }
+  #throw-canvas { border-radius:16px;cursor:crosshair;touch-action:none;display:block;margin:0 auto;max-width:100%; }
+  #throw-score { font-size:1.2rem;color:#ffe135;margin:.8rem 0;font-weight:700; }
+
+  /* WISHES */
+  #wishes .wish-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem; }
+  .wish-bubble { background:rgba(255,255,255,.06);border-radius:20px;padding:1.2rem;text-align:center;border:1px solid rgba(255,255,255,.1);transition:transform .3s; }
+  .wish-bubble:hover { transform:scale(1.04); }
+  .wish-bubble .big-emoji { font-size:2.5rem;display:block;margin-bottom:.5rem; }
+  .wish-bubble p { color:#ffd6ee;font-size:.9rem;line-height:1.6; }
+
+  footer { text-align:center;padding:3rem 1rem;color:#ffaacc;font-size:.9rem;position:relative;z-index:1; }
+  footer .big { font-family:'Dancing Script',cursive;font-size:2.5rem;color:#ff4d9e;display:block;margin-bottom:.5rem; }
+
+  /* BACKGROUND MUSIC CONTROL */
+  #bg-music-control {
+    position:fixed;top:20px;right:20px;z-index:100;display:flex;align-items:center;gap:0.8rem;
+    background:rgba(255,77,158,.15);backdrop-filter:blur(10px);padding:0.8rem 1.2rem;
+    border-radius:50px;border:1px solid rgba(255,77,158,.3);
+  }
+  #bg-music-label { font-size:0.85rem;color:#ffccee;font-weight:600; }
+  #bg-music-toggle {
+    width:44px;height:44px;border-radius:50%;border:none;background:linear-gradient(135deg,#ff4d9e,#c44dff);
+    color:#fff;font-size:1.2rem;cursor:pointer;transition:transform 0.2s,box-shadow 0.2s;
+    box-shadow:0 4px 15px rgba(255,77,158,.4);display:flex;align-items:center;justify-content:center;
+  }
+  #bg-music-toggle:hover { transform:scale(1.08);box-shadow:0 6px 20px rgba(255,77,158,.6); }
+  #bg-music-toggle:active { transform:scale(0.98); }
+
+  /* PARTICLES */
+  .confetti-piece { position:fixed;width:10px;height:10px;pointer-events:none;z-index:9999;border-radius:2px;animation:confettiFall 2.5s ease-in forwards; }
+  @keyframes confettiFall { 0%{transform:translateY(-20px) rotate(0deg) scale(1);opacity:1} 100%{transform:translateY(100vh) rotate(720deg) scale(.3);opacity:0} }
+  .gulal-particle { position:fixed;border-radius:50%;pointer-events:none;z-index:2;animation:gulalFloat linear forwards; }
+  @keyframes gulalFloat { 0%{opacity:.9} 100%{opacity:0;transform:translateY(-200px) translateX(var(--tx)) scale(.2)} }
+  .color-splash { position:fixed;pointer-events:none;border-radius:50%;z-index:9998;animation:splashAnim .6s ease-out forwards; }
+  @keyframes splashAnim { 0%{transform:scale(0);opacity:1} 100%{transform:scale(4);opacity:0} }
+</style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<!-- BACKGROUND MUSIC CONTROL -->
+<audio id="bg-music" loop preload="auto"></audio>
+<div id="bg-music-control">
+  <span id="bg-music-label">🎵 Music</span>
+  <button id="bg-music-toggle" onclick="toggleBgMusic()" title="Mute/Unmute Background Music">🔊</button>
+</div>
+
+<!-- SPLASH -->
+<div id="splash">
+  <h1>💖 Happy Holi ANU! 💖</h1>
+  <p>A special surprise is waiting for you Anu... 🌈</p>
+  <button onclick="enterSite()">Open Your Surprise 🎊</button>
+</div>
+
+<main id="main-content" style="display:none">
+
+  <!-- HERO -->
+  <section id="hero">
+    <h1>Happy Holi<br>My Love Muttapuffs 🌈</h1>
+    <p class="tagline">May our love be as colourful as this festival 💕</p>
+    <div style="color:#ffaacc;font-size:.9rem;margin-bottom:1rem;">✨ Tap anywhere to throw colours!</div>
+    <div class="scroll-hint">⬇️</div>
+  </section>
+
+  <!-- LOVE LETTERS -->
+  <section id="love">
+
+    <img src="header.jpg" class="love-header-img" alt="Our Holi">
+
+    <div class="sec-title" style="color:#ff4d9e">You Make My World Colourful</div>
+
+    <div class="cards">
+
+      <div class="love-card" style="--accent:#ff4d9e">
+        <img src="photo1.jpg" class="card-photo" alt="">
+        <p>Every colour of Holi reminds me of a different reason why I love you. Each and every colour shows all those qualities that make you so special to me... 💕</p>
+      </div>
+
+      <div class="love-card" style="--accent:#ffe135">
+        <img src="photo2.jpg" class="card-photo" alt="">
+        <p>If I could paint the world, I'd use every shade just to recreate that smile of yours — the one that makes everything brighter instantly. 😊</p>
+      </div>
+
+      <div class="love-card" style="--accent:#4dc8ff">
+        <img src="photo3.jpg" class="card-photo" alt="">
+        <p>Before you came into my life, everything was black and white. You are the Holi that never ends — my permanent riot of colour. 🌈</p>
+      </div>
+
+      <div class="love-card" style="--accent:#4dff91">
+        <img src="photo4.jpg" class="card-photo" alt="">
+        <p>On this Holi, I want to cover you in all the colours of my love — and whisper that no festival is complete without you by my side. 💖</p>
+      </div>
+
+      <div class="love-card" style="--accent:#c44dff">
+        <img src="photo5.jpg" class="card-photo" alt="">
+        <p>You are my favourite colour — the one that doesn't exist in any palette but lives in every heartbeat of mine. Happy Holi, my darling! 🥰</p>
+      </div>
+
+      <div class="love-card" style="--accent:#ff7b4d">
+        <img src="photo6.jpg" class="card-photo" alt="">
+        <p>They say colours fade after Holi... but the colour you've painted in my heart is forever and ever. I love you more than all the gulal in the world! 🎊</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- THROW GAME -->
+  <section id="throw-section">
+    <div class="sec-title" style="color:#ffe135">🎯 Throw Colours at Hearts!</div>
+    <div id="throw-game">
+      <p style="color:#ffaacc;margin-bottom:1rem;">Tap / click to throw coloured powder at the floating hearts! 💕</p>
+      <canvas id="throw-canvas" width="700" height="300"></canvas>
+      <div id="throw-score">Hearts hit: 0 💖</div>
+      <button class="btn" onclick="resetThrowGame()">🔄 New Game</button>
+    </div>
+  </section>
+
+  <!-- PONG GAME -->
+  <section id="game">
+    <div class="sec-title" style="color:#4dff91">🏓 Heart Pong!</div>
+    <p style="text-align:center;color:#ffaacc;margin-bottom:1.5rem;">Keep the heart bouncing — it changes colour every hit! 🌈<br><small style="color:#ff4d9e88">Desktop: mouse or arrow keys &nbsp;|&nbsp; Mobile: buttons below</small></p>
+    <div id="pong-wrapper">
+      <div id="pong-info">
+        <div id="pong-score">Score: 0</div>
+        <div id="pong-lives">❤️❤️❤️</div>
+      </div>
+      <div id="pong-msg">Press Start to play!</div>
+      <canvas id="pong-canvas" width="600" height="320"></canvas>
+      <div style="text-align:center">
+        <button class="btn" id="pong-start-btn" onclick="startPong()">▶ Start Game</button>
+      </div>
+      <div class="pong-move-btns" id="pong-touch-btns" style="display:none">
+        <button class="move-btn" ontouchstart="paddleDir=-1" ontouchend="paddleDir=0" onmousedown="paddleDir=-1" onmouseup="paddleDir=0">◀</button>
+        <button class="move-btn" ontouchstart="paddleDir=1" ontouchend="paddleDir=0" onmousedown="paddleDir=1" onmouseup="paddleDir=0">▶</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MUSIC -->
+  <section id="music">
+    <div class="sec-title" style="color:#c44dff">🎵 Our Holi Playlist</div>
+    <!--
+    ══════════════════════════════════════════════════════════
+    TO ADD YOUR SONGS IN VS CODE:
+    1. Place your 4 mp3 files in the same folder as this HTML.
+       Name them: song1.mp3, song2.mp3, song3.mp3, song4.mp3
+       (or edit the audioSrc values in the JS songs array below)
+    2. Place your 4 song cover photos in the same folder.
+       Name them: song1.jpg, song2.jpg, song3.jpg, song4.jpg
+       (or edit the photoSrc values in the JS songs array below)
+    3. In the JS songs array, you can also change titles/artists.
+    ══════════════════════════════════════════════════════════
+    -->
+    <div class="playlist" id="playlist"></div>
+  </section>
+
+  <!-- WISHES -->
+  <section id="wishes">
+    <div class="sec-title" style="color:#4dc8ff">🌟 Holi Wishes For You</div>
+    <div class="wish-grid">
+      <div class="wish-bubble"><span class="big-emoji">🌈</span><p>May every colour bring you joy, love, and laughter today and always!</p></div>
+      <div class="wish-bubble"><span class="big-emoji">💐</span><p>Wishing you a Holi as beautiful and vibrant as your wonderful smile!</p></div>
+      <div class="wish-bubble"><span class="big-emoji">🧁</span><p>May your life be as sweet as gujiyas and as bright as the festival!</p></div>
+      <div class="wish-bubble"><span class="big-emoji">🕊️</span><p>May this Holi wash away all worries and fill your heart with pure bliss!</p></div>
+      <div class="wish-bubble"><span class="big-emoji">✨</span><p>Every colour I throw at you is a piece of my heart flying your way!</p></div>
+      <div class="wish-bubble"><span class="big-emoji">🎊</span><p>Happy Holi! Here's to a thousand more festivals celebrated together, my love!</p></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span class="big">Made with 💖 just for you Anu</span>
+  <p>Happy Holi, my love! You are my every colour 🌈</p>
+</footer>
+
+<script>
+/* ── BG CANVAS ── */
+const bgCanvas=document.getElementById('bg-canvas'),bgCtx=bgCanvas.getContext('2d');
+const COLORS=['#ff4d9e','#ffe135','#4dc8ff','#4dff91','#ff7b4d','#c44dff','#ff4d4d','#fff'];
+let particles=[];
+function resizeBg(){bgCanvas.width=window.innerWidth;bgCanvas.height=window.innerHeight;}
+resizeBg();window.addEventListener('resize',resizeBg);
+for(let i=0;i<60;i++)particles.push({x:Math.random()*bgCanvas.width,y:Math.random()*bgCanvas.height,r:Math.random()*12+4,vx:(Math.random()-.5)*.6,vy:(Math.random()-.5)*.6,color:COLORS[Math.floor(Math.random()*COLORS.length)],alpha:Math.random()*.4+.1});
+(function animateBg(){bgCtx.clearRect(0,0,bgCanvas.width,bgCanvas.height);particles.forEach(p=>{bgCtx.beginPath();bgCtx.arc(p.x,p.y,p.r,0,Math.PI*2);bgCtx.fillStyle=p.color;bgCtx.globalAlpha=p.alpha;bgCtx.fill();p.x+=p.vx;p.y+=p.vy;if(p.x<-20)p.x=bgCanvas.width+20;if(p.x>bgCanvas.width+20)p.x=-20;if(p.y<-20)p.y=bgCanvas.height+20;if(p.y>bgCanvas.height+20)p.y=-20;});bgCtx.globalAlpha=1;requestAnimationFrame(animateBg);})();
+
+/* ── BACKGROUND MUSIC CONTROL ── */
+const bgMusic=document.getElementById('bg-music');
+const bgMusicToggle=document.getElementById('bg-music-toggle');
+let bgMusicEnabled=true;
+// Set your background music file here:
+bgMusic.src='bg-music.mp3';
+function toggleBgMusic(){
+  bgMusicEnabled=!bgMusicEnabled;
+  if(bgMusicEnabled){
+    bgMusic.play().catch(e=>console.log('Auto-play prevented or error:',e));
+    bgMusicToggle.textContent='🔊';
+  }else{
+    bgMusic.pause();
+    bgMusicToggle.textContent='🔇';
+  }
+}
+// Attempt to auto-play when site is entered
+function startBgMusic(){
+  if(bgMusicEnabled){
+    bgMusic.play().catch(e=>console.log('Auto-play may require user interaction'));
+  }
+}
+// Pause background music when a song plays, resume when it ends
+function pauseBgMusicForPlaylist(){
+  if(bgMusicEnabled)bgMusic.pause();
+}
+function resumeBgMusicAfterPlaylist(){
+  if(bgMusicEnabled && bgMusic.paused)bgMusic.play().catch(e=>console.log('Resume failed'));
+}
+
+/* ── CLICK SPLASH ── */
+document.addEventListener('click',e=>{if(e.target.closest('#throw-canvas,#pong-canvas,button,audio,.song-item,#splash'))return;makeClickSplash(e.clientX,e.clientY);spawnGulal(e.clientX,e.clientY);});
+document.addEventListener('touchstart',e=>{const t=e.touches[0];if(e.target.closest('#throw-canvas,#pong-canvas,button,audio,.song-item,#splash'))return;makeClickSplash(t.clientX,t.clientY);spawnGulal(t.clientX,t.clientY);},{passive:true});
+function makeClickSplash(x,y){const el=document.createElement('div');el.className='color-splash';const c=COLORS[Math.floor(Math.random()*COLORS.length)],sz=40+Math.random()*40;el.style.cssText=`left:${x-sz/2}px;top:${y-sz/2}px;width:${sz}px;height:${sz}px;background:${c};opacity:.7;`;document.body.appendChild(el);setTimeout(()=>el.remove(),700);}
+function spawnGulal(x,y){for(let i=0;i<6;i++){const el=document.createElement('div');el.className='gulal-particle';const sz=6+Math.random()*10,tx=(Math.random()-.5)*120;el.style.cssText=`left:${x}px;top:${y}px;width:${sz}px;height:${sz}px;background:${COLORS[Math.floor(Math.random()*COLORS.length)]};--tx:${tx}px;animation-duration:${.8+Math.random()}s;`;document.body.appendChild(el);setTimeout(()=>el.remove(),1800);}}
+function burst(x,y,n=20){for(let i=0;i<n;i++){const el=document.createElement('div');el.className='confetti-piece';el.style.cssText=`left:${x}px;top:${y}px;background:${COLORS[Math.floor(Math.random()*COLORS.length)]};transform:translateX(${(Math.random()-.5)*200}px);animation-duration:${1.5+Math.random()}s;`;document.body.appendChild(el);setTimeout(()=>el.remove(),3000);}}
+
+/* ── ENTER ── */
+function enterSite(){
+  document.getElementById('splash').classList.add('hide');
+  document.getElementById('main-content').style.display='block';
+  burst(window.innerWidth/2,window.innerHeight/2,40);
+  setTimeout(()=>burst(window.innerWidth/4,window.innerHeight/3,20),400);
+  setTimeout(()=>burst(window.innerWidth*3/4,window.innerHeight/3,20),700);
+  if('ontouchstart' in window) document.getElementById('pong-touch-btns').style.display='flex';
+  setTimeout(startBgMusic, 500);
+}
+
+/* ── THROW GAME ── */
+const tc=document.getElementById('throw-canvas'),tx2=tc.getContext('2d');
+let hearts=[],splashes=[],throwScore=0;
+function resizeTc(){const w=Math.min(700,tc.parentElement.clientWidth-40);tc.width=w;tc.height=300;}
+resizeTc();window.addEventListener('resize',resizeTc);
+function mkH(){return{x:Math.random()*(tc.width-60)+30,y:Math.random()*(tc.height-60)+30,vy:(Math.random()-.5)*1.2,vx:(Math.random()-.5)*1.2,r:22+Math.random()*14,hit:false,color:COLORS[Math.floor(Math.random()*(COLORS.length-1))]};}
+function resetThrowGame(){throwScore=0;hearts=Array.from({length:5},mkH);splashes=[];document.getElementById('throw-score').textContent='Hearts hit: 0 💖';}
+resetThrowGame();
+function dH(c,x,y,s,col,a){c.save();c.globalAlpha=a;c.fillStyle=col;c.beginPath();c.moveTo(x,y+s*.3);c.bezierCurveTo(x,y,x-s,y,x-s,y+s*.3);c.bezierCurveTo(x-s,y+s*.7,x,y+s*1.1,x,y+s*1.4);c.bezierCurveTo(x,y+s*1.1,x+s,y+s*.7,x+s,y+s*.3);c.bezierCurveTo(x+s,y,x,y,x,y+s*.3);c.fill();c.restore();}
+function throwHit(mx,my){splashes.push({x:mx,y:my,r:5,color:COLORS[Math.floor(Math.random()*COLORS.length)],alpha:.9});hearts.forEach(h=>{if(h.hit)return;if(Math.hypot(mx-h.x,my-(h.y+h.r))<h.r+15){h.hit=true;h.hitColor=COLORS[Math.floor(Math.random()*COLORS.length)];throwScore++;document.getElementById('throw-score').textContent=`Hearts hit: ${throwScore} 💖`;burst(tc.getBoundingClientRect().left+h.x,tc.getBoundingClientRect().top+h.y,8);setTimeout(()=>{const i=hearts.indexOf(h);if(i!==-1)hearts[i]=mkH();},800);}});}
+tc.addEventListener('click',e=>{const r=tc.getBoundingClientRect();throwHit((e.clientX-r.left)*(tc.width/r.width),(e.clientY-r.top)*(tc.height/r.height));});
+tc.addEventListener('touchstart',e=>{e.preventDefault();const r=tc.getBoundingClientRect(),t=e.touches[0];throwHit((t.clientX-r.left)*(tc.width/r.width),(t.clientY-r.top)*(tc.height/r.height));},{passive:false});
+(function throwLoop(){tx2.clearRect(0,0,tc.width,tc.height);tx2.fillStyle='rgba(26,0,51,.6)';tx2.fillRect(0,0,tc.width,tc.height);splashes.forEach(s=>{tx2.beginPath();tx2.arc(s.x,s.y,s.r,0,Math.PI*2);tx2.fillStyle=s.color;tx2.globalAlpha=s.alpha;tx2.fill();tx2.globalAlpha=1;s.r+=3;s.alpha-=.04;});splashes=splashes.filter(s=>s.alpha>0);hearts.forEach(h=>{if(h.hit){dH(tx2,h.x,h.y,h.r,h.hitColor||'#fff',.6);return;}h.x+=h.vx;h.y+=h.vy;if(h.x<h.r||h.x>tc.width-h.r)h.vx*=-1;if(h.y<h.r||h.y>tc.height-h.r*1.5)h.vy*=-1;dH(tx2,h.x,h.y,h.r,h.color,.95);});requestAnimationFrame(throwLoop);})();
+
+/* ── HEART PONG ── */
+const pc=document.getElementById('pong-canvas'),ptx=pc.getContext('2d');
+let pongRunning=false,pongRAF=null,pScore=0,pLives=3;
+let bx,by,bdx,bdy,bCI=0;
+let padX,padW,padH=12,padY,paddleDir=0;
+const HC=['#ff4d9e','#ffe135','#4dc8ff','#4dff91','#ff7b4d','#c44dff'];
+
+function resizePong(){const w=Math.min(600,pc.parentElement.clientWidth-40);pc.width=w;pc.height=320;padW=Math.max(80,w*.22);padY=pc.height-35;if(!pongRunning)padX=pc.width/2-padW/2;}
+resizePong();window.addEventListener('resize',resizePong);
+
+function initBall(){bx=pc.width/2;by=pc.height/2;const a=(Math.random()*60+60)*Math.PI/180,sp=3.5+(pScore*.06);bdx=sp*Math.cos(a)*(Math.random()<.5?1:-1);bdy=-Math.abs(sp*Math.sin(a));bCI=Math.floor(Math.random()*HC.length);}
+
+function startPong(){
+  pScore=0;pLives=3;pongRunning=true;padX=pc.width/2-padW/2;
+  document.getElementById('pong-start-btn').style.display='none';
+  document.getElementById('pong-msg').textContent='Move the paddle to keep the heart bouncing!';
+  document.getElementById('pong-score').textContent='Score: 0';
+  document.getElementById('pong-lives').textContent='❤️❤️❤️';
+  initBall();if(pongRAF)cancelAnimationFrame(pongRAF);pongLoop();
+}
+
+pc.addEventListener('mousemove',e=>{const r=pc.getBoundingClientRect();padX=Math.max(0,Math.min(pc.width-padW,(e.clientX-r.left)*(pc.width/r.width)-padW/2));});
+pc.addEventListener('touchmove',e=>{e.preventDefault();const r=pc.getBoundingClientRect(),t=e.touches[0];padX=Math.max(0,Math.min(pc.width-padW,(t.clientX-r.left)*(pc.width/r.width)-padW/2));},{passive:false});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')paddleDir=-1;if(e.key==='ArrowRight')paddleDir=1;});
+document.addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight')paddleDir=0;});
+
+function pongLoop(){
+  ptx.clearRect(0,0,pc.width,pc.height);
+  ptx.fillStyle='rgba(26,0,51,.88)';ptx.fillRect(0,0,pc.width,pc.height);
+  // grid
+  ptx.strokeStyle='rgba(255,255,255,.04)';ptx.lineWidth=1;
+  for(let i=0;i<pc.height;i+=40){ptx.beginPath();ptx.moveTo(0,i);ptx.lineTo(pc.width,i);ptx.stroke();}
+  if(!pongRunning)return;
+  // paddle move via buttons
+  if(paddleDir!==0)padX=Math.max(0,Math.min(pc.width-padW,padX+paddleDir*5));
+  // move ball
+  bx+=bdx;by+=bdy;
+  // walls
+  if(bx-14<0){bx=14;bdx=Math.abs(bdx);}
+  if(bx+14>pc.width){bx=pc.width-14;bdx=-Math.abs(bdx);}
+  if(by-14<0){by=14;bdy=Math.abs(bdy);bCI=(bCI+1)%HC.length;}
+  // paddle
+  if(by+14>padY&&by+14<padY+padH+8&&bx>padX-5&&bx<padX+padW+5&&bdy>0){
+    bdy=-Math.abs(bdy)*1.03;bdx=((bx-(padX+padW/2))/(padW/2))*5+(Math.random()-.5)*.5;
+    bCI=(bCI+1)%HC.length;pScore++;
+    document.getElementById('pong-score').textContent=`Score: ${pScore}`;
+    burst(pc.getBoundingClientRect().left+bx,pc.getBoundingClientRect().top+by,5);
+  }
+  // lost
+  if(by-14>pc.height){
+    pLives--;
+    document.getElementById('pong-lives').textContent='❤️'.repeat(pLives)+'🖤'.repeat(3-pLives);
+    if(pLives<=0){
+      pongRunning=false;
+      document.getElementById('pong-msg').textContent=`Game Over! Score: ${pScore} 💕`;
+      document.getElementById('pong-start-btn').style.display='inline-block';
+      document.getElementById('pong-start-btn').textContent='▶ Play Again';
+      // draw end screen
+      ptx.fillStyle='rgba(26,0,51,.96)';ptx.fillRect(0,0,pc.width,pc.height);
+      ptx.fillStyle='#ff4d9e';ptx.font=`bold ${Math.floor(pc.width*.09)}px Dancing Script,cursive`;
+      ptx.textAlign='center';ptx.fillText('Game Over!',pc.width/2,pc.height/2-20);
+      ptx.fillStyle='#ffe135';ptx.font=`bold ${Math.floor(pc.width*.07)}px Quicksand,sans-serif`;
+      ptx.fillText(`Score: ${pScore} 💖`,pc.width/2,pc.height/2+40);
+      burst(window.innerWidth/2,window.innerHeight/2,30);return;
+    }
+    document.getElementById('pong-msg').textContent=`Oops! ${pLives} ❤️ left — keep going!`;
+    initBall();
+  }
+  // glow trail
+  const g=ptx.createRadialGradient(bx,by,0,bx,by,28);
+  g.addColorStop(0,HC[bCI]+'bb');g.addColorStop(1,'transparent');
+  ptx.fillStyle=g;ptx.beginPath();ptx.arc(bx,by,28,0,Math.PI*2);ptx.fill();
+  // heart ball
+  const s=14;
+  ptx.save();ptx.translate(bx,by-s*.4);ptx.fillStyle=HC[bCI];ptx.shadowColor=HC[bCI];ptx.shadowBlur=20;
+  ptx.beginPath();ptx.moveTo(0,s*.3);ptx.bezierCurveTo(0,0,-s,0,-s,s*.3);ptx.bezierCurveTo(-s,s*.7,0,s*1.1,0,s*1.4);ptx.bezierCurveTo(0,s*1.1,s,s*.7,s,s*.3);ptx.bezierCurveTo(s,0,0,0,0,s*.3);ptx.fill();ptx.restore();
+  // paddle
+  ptx.save();const pg=ptx.createLinearGradient(padX,padY,padX+padW,padY+padH);
+  pg.addColorStop(0,'#ff4d9e');pg.addColorStop(1,'#c44dff');
+  ptx.fillStyle=pg;ptx.shadowColor='#ff4d9e';ptx.shadowBlur=15;
+  ptx.beginPath();ptx.roundRect(padX,padY,padW,padH,6);ptx.fill();ptx.restore();
+  pongRAF=requestAnimationFrame(pongLoop);
+}
+
+/* ── PLAYLIST ──
+   Edit audioSrc / photoSrc to match your actual filenames.
+   Put the files in the same folder as this HTML.
+*/
+const songs=[
+  {title:'O Rangrez',       artist:'Shreya Ghoshal • Bhaag Milkha Bhaag',     color:'#ff4d9e',audioSrc:'song1.mp3',photoSrc:'song1.jpg'},
+  {title:'Balam Pichkari',   artist:'Yeh Jawaani Hai Deewani',        color:'#4dc8ff',audioSrc:'song2.mp3',photoSrc:'song2.jpg'},
+  {title:'Rang Jo Lagyo',   artist:'Atif Aslam • Ramaiya Vastavaiya',            color:'#ffe135',audioSrc:'song3.mp3',photoSrc:'song3.jpg'},
+  {title:'First Class',artist:'Arijit Singh • Kalank', color:'#ff7b4d',audioSrc:'song4.mp3',photoSrc:'song4.jpg'},
+];
+
+const playlistEl=document.getElementById('playlist');
+songs.forEach(s=>{
+  const el=document.createElement('div');el.className='song-item';
+  el.innerHTML=`
+    <div>
+      <img src="${s.photoSrc}" class="song-photo" alt="${s.title}">
+    </div>
+    <div class="song-info">
+      <div class="title">${s.title}</div>
+      <div class="artist">${s.artist}</div>
+      <audio controls src="${s.audioSrc}" preload="none" class="song-audio" style="accent-color:${s.color}"></audio>
+    </div>`;
+  playlistEl.appendChild(el);
+  
+  // Add event listeners to pause/resume background music
+  const audioEl=el.querySelector('.song-audio');
+  if(audioEl){
+    audioEl.addEventListener('play',()=>{
+      // Pause all other songs
+      document.querySelectorAll('.song-audio').forEach(audio=>{
+        if(audio!==audioEl)audio.pause();
+      });
+      el.classList.add('playing');
+      pauseBgMusicForPlaylist();
+    });
+    audioEl.addEventListener('pause',()=>{
+      el.classList.remove('playing');
+      resumeBgMusicAfterPlaylist();
+    });
+    audioEl.addEventListener('ended',()=>{
+      el.classList.remove('playing');
+      resumeBgMusicAfterPlaylist();
+    });
+  }
+});
+</script>
+</body>
+</html>
